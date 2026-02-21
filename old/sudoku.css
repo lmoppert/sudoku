@@ -1,0 +1,85 @@
+:root {
+  --cell-size: 60px;
+  --solution-size: 48px;
+  --thick-border: 3px solid black;
+  --thin-border: 1px solid #aaa;
+}
+
+#sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, var(--cell-size));
+  grid-template-rows: repeat(9, var(--cell-size));
+  border: var(--thick-border);
+  font: 1em sans-serif;
+  width: max-content;
+  margin: 20px auto;
+}
+
+.cell {
+    position: relative;
+    display: grid;
+    width: var(--cell-size);
+    height: var(--cell-size);
+    border: var(--thin-border);
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+/* Dicke Linien für 3x3 Blöcke */
+/* Vertikale Linien (nach jeder 3. Spalte) */
+.cell:nth-child(3n) { border-right: var(--thick-border); }
+.cell:nth-child(9n) { border-right: var(--thin-border); } /* Korrektur für Board-Rand */
+
+/* Horizontale Linien (nach jeder 3. Reihe) */
+.cell:nth-child(n+19):nth-child(-n+27),
+.cell:nth-child(n+46):nth-child(-n+54) {
+  border-bottom: var(--thick-border);
+}
+
+/* Position Edge Hints */
+.edge-hints {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    font-size: 12px;
+    color: #555;
+    padding: 2px 5px 2px 5px;
+    z-index: 3;
+}
+.top-left { grid-area: 1 / 1; justify-self: start; align-self: start; }
+.top-right { grid-area: 1 / 2; justify-self: end; align-self: start; }
+.bottom-left { grid-area: 2 / 1; justify-self: start; align-self: end; }
+.bottom-right { grid-area: 2 / 2; justify-self: end; align-self: end; }
+
+/* Position Center Hints (often used for candidate pairs) */
+.center-hints {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 1px;
+    pointer-events: none;
+    justify-content: center;
+    z-index: 4;
+}
+
+/* Main Solution Number */
+.solution {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    font-size: var(--solution-size);
+    font-weight: bold;
+    text-align: center;
+    color: #55a;
+    background: white; /* Verdeckt die Hints */
+    z-index: 5;
+}
+.solution:empty { display: none; }
