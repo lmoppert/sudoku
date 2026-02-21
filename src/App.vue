@@ -3,8 +3,14 @@ import SudokuBoard from "./components/SudokuBoard.vue";
 </script>
 
 <template>
-  <h1>Sudoku</h1>
+  <h1 class="title">Sudoku</h1>
   <SudokuBoard />
 </template>
 
-<style scoped></style>
+<style scoped>
+.title {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 4em;
+}
+</style>
