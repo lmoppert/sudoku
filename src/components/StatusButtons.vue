@@ -4,8 +4,8 @@ defineProps({
     type: Array,
     required: true,
   },
-  selection: {
-    type: Array,
+  status: {
+    type: String,
     required: true,
   },
 });
@@ -13,10 +13,18 @@ defineProps({
 
 <template>
   <div class="status-buttons">
-    <button @click="$emit('solution')">Lösen</button>
-    <button @click="$emit('edgeHints')">Ecknotiz</button>
-    <button @click="$emit('centerHints')">Kandidaten</button>
-    <button @click="$emit('highlight')">Markieren</button>
+    <button @click="$emit('setMode', 'solution')" :class="{ active: status === 'solution' }">
+      Lösen
+    </button>
+    <button @click="$emit('setMode', 'edge')" :class="{ active: status === 'edge' }">
+      Ecknotiz
+    </button>
+    <button @click="$emit('setMode', 'center')" :class="{ active: status === 'center' }">
+      Kandidaten
+    </button>
+    <button @click="$emit('setMode', 'highlight')" :class="{ active: status === 'highlight' }">
+      Markieren
+    </button>
   </div>
 </template>
 
@@ -31,5 +39,10 @@ defineProps({
   padding: 10px 20px;
   font-size: 1em;
   cursor: pointer;
+}
+.status-buttons .active {
+  background-color: #aaa;
+  border-radius: 5px;
+  border: 1px solid #444;
 }
 </style>

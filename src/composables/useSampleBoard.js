@@ -29,7 +29,7 @@ export function useSampleBoard(cells) {
   setCell(8, 4, 4, cells);
   setCell(8, 7, 8, cells);
 
-  /* Example hints and solutions */
+  /* Add some hints and edge marks to the sample board
   cells[0][0].edges = [1];
   cells[1][1].edges = [1];
   cells[2][8].edges = [8];
@@ -42,7 +42,8 @@ export function useSampleBoard(cells) {
   cells[5][7].edges = [9];
   cells[6][0].edges = [4];
   cells[8][0].edges = [4];
-  cells[7][3].hints = 18;
-  cells[8][3].hints = 18;
+  cells[7][3].hints = [1, 8];
+  cells[8][3].hints = [1, 8];
   cells[8][6].value = 7;
+  */
 }

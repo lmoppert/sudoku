@@ -1,6 +1,7 @@
 <script setup>
-import { reactive } from "vue";
+import { ref, reactive } from "vue";
 import { useSampleBoard } from "../composables/useSampleBoard";
+import useKeyHandler from "../composables/useKeyHandler";
 import StatusButtons from "./StatusButtons.vue";
 
 const cellSize = 60; // Größe der Zellen in Pixel
@@ -14,13 +15,16 @@ const cells = reactive(
           value: null,
           given: false,
           selected: false,
-          hints: null,
+          hints: [],
           edges: [],
+          marked: 0,
         })),
     ),
 );
 const selection = reactive([]);
+const currentMode = ref("solution");
 useSampleBoard(cells);
+useKeyHandler(cells, selection, currentMode);
 
 function toggleSelection(row, col) {
   if (cells[row][col].given) return; // Verhindere die Auswahl von vorgegebenen Zellen
@@ -34,17 +38,18 @@ function toggleSelection(row, col) {
   }
 }
 function startMultiSelect(row, col) {
-  if (cells[row][col].given) return; // Verhindere die Auswahl von vorgegebenen Zellen
+  if (cells[row][col].given) return; // Verhindere die Wahl von vorgegebenen Zellen
+  // Die bestehende Auswahl löschen
   for (const cell of selection) {
-    cells[cell.row][cell.col].selected = false; // Alle vorherigen Auswahlen deselektieren
+    cells[cell.row][cell.col].selected = false;
   }
-  selection.splice(0, selection.length); // Alle vorherigen Auswahlen löschen
+  selection.splice(0, selection.length);
   toggleSelection(row, col); // Erste Zelle auswählen
 }
 </script>
 
 <template>
-  <StatusButtons :cells="cells" :selection="selection" />
+  <StatusButtons :cells="cells" :status="currentMode" @setMode="currentMode = $event" />
   <div class="sudoku-board">
     <template v-for="(row, rowIndex) in cells" :key="rowIndex">
       <div
@@ -63,18 +68,10 @@ function startMultiSelect(row, col) {
           <div class="bottom-left">{{ cell.edges[2] }}</div>
           <div class="bottom-right">{{ cell.edges[3] }}</div>
         </div>
-        <div class="center-hints">{{ cell.hints }}</div>
+        <div class="center-hints">{{ cell.hints.join("") }}</div>
         <div class="solution" :class="{ given: cell.given }">{{ cell.value }}</div>
       </div>
     </template>
-  </div>
-  <div class="selection-info">
-    <p>
-      {{ selection.length }} Ausgewählte Zellen:
-      <span v-for="(cell, index) in selection" :key="index">
-        ({{ cell.row }}, {{ cell.col }})<span v-if="index < selection.length - 1">, </span>
-      </span>
-    </p>
   </div>
 </template>
 
@@ -85,7 +82,8 @@ function startMultiSelect(row, col) {
   width: v-bind(cellSize + "px");
   height: v-bind(cellSize + "px");
 }
-.sudoku-cell.selected {
+.sudoku-cell.selected,
+.sudoku-cell.selected .solution {
   background-color: #f6ebc3;
 }
 .edge-hints,
