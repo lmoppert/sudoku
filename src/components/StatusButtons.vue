@@ -12,19 +12,30 @@ defineProps({
 </script>
 
 <template>
-  <div class="status-buttons">
-    <button @click="$emit('setMode', 'solution')" :class="{ active: status === 'solution' }">
-      Lösen
-    </button>
-    <button @click="$emit('setMode', 'edge')" :class="{ active: status === 'edge' }">
-      Ecknotiz
-    </button>
-    <button @click="$emit('setMode', 'center')" :class="{ active: status === 'center' }">
-      Kandidaten
-    </button>
-    <button @click="$emit('setMode', 'highlight')" :class="{ active: status === 'highlight' }">
-      Markieren
-    </button>
+  <div class="status-buttons cell">
+    <div class="box">
+      <button
+        @click="$emit('setMode', 'solution')"
+        class="button is-fullwidth mb-3"
+        :class="{ 'is-primary': status === 'solution' }"
+      >
+        Lösen
+      </button>
+      <button
+        @click="$emit('setMode', 'edge')"
+        class="button is-fullwidth mb-3"
+        :class="{ 'is-primary': status === 'edge' }"
+      >
+        Ecknotiz
+      </button>
+      <button
+        @click="$emit('setMode', 'hints')"
+        class="button is-fullwidth"
+        :class="{ 'is-primary': status === 'hints' }"
+      >
+        Kandidaten
+      </button>
+    </div>
   </div>
 </template>
 
@@ -39,10 +50,5 @@ defineProps({
   padding: 10px 20px;
   font-size: 1em;
   cursor: pointer;
-}
-.status-buttons .active {
-  background-color: #aaa;
-  border-radius: 5px;
-  border: 1px solid #444;
 }
 </style>
