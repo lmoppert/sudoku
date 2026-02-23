@@ -1,20 +1,23 @@
 <script setup>
 import { useKeyHandler } from "../composables/useKeyHandler";
+import { useMouseHandler } from "../composables/useMouseHandler";
 import { useBoardState } from "../composables/useBoardState";
 import { useSampleBoard, useSampleHints } from "../composables/useSampleBoard";
 import StatusButtons from "./StatusButtons.vue";
+import StatusMessages from "./StatusMessages.vue";
 
-const { board, selection, toggleSelection, startMultiSelect } = useBoardState();
+const { board } = useBoardState();
+const { toggleSelection, startMultiSelect } = useMouseHandler();
 const cellSize = 60; // Größe der Zellen in Pixel
 
-useKeyHandler();
 useSampleBoard();
 useSampleHints();
+useKeyHandler();
 </script>
 
 <template>
   <div class="grid is-col-min-8 is-gap-2">
-    <div class="is-col-min-1">
+    <div class="status-buttons cell">
       <StatusButtons />
     </div>
     <div class="cell is-col-start-2 is-col-span-3">
@@ -42,16 +45,8 @@ useSampleHints();
         </template>
       </div>
     </div>
-    <div class="cell">
-      <div class="box is-size-6">
-        <h2>Auswahl [{{ selection.length }}]</h2>
-        <ul>
-          <li v-for="(sel, index) in selection" :key="index">
-            ({{ sel.row }}|{{ sel.col }}): {{ board[sel.row][sel.col].hints.join("") }} -
-            {{ board[sel.row][sel.col].edges.join("") }}
-          </li>
-        </ul>
-      </div>
+    <div class="status-messages cell">
+      <StatusMessages />
     </div>
   </div>
 </template>

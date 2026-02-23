@@ -5,7 +5,7 @@ import SudokuBoard from "./components/SudokuBoard.vue";
 <template>
   <section class="section">
     <div class="container">
-      <h1 class="title">Sudoku</h1>
+      <h1 class="title">Klassisches Sudoku</h1>
       <SudokuBoard />
     </div>
   </section>
