@@ -1,59 +1,21 @@
 <script setup>
-import { ref, reactive } from "vue";
+import { useKeyHandler } from "../composables/useKeyHandler";
+import { useBoardState } from "../composables/useBoardState";
 import { useSampleBoard, useSampleHints } from "../composables/useSampleBoard";
-import useKeyHandler from "../composables/useKeyHandler";
 import StatusButtons from "./StatusButtons.vue";
 
+const { board, selection, toggleSelection, startMultiSelect } = useBoardState();
 const cellSize = 60; // Größe der Zellen in Pixel
-const board = reactive(
-  Array(9)
-    .fill(null)
-    .map(() =>
-      Array(9)
-        .fill(null)
-        .map(() => ({
-          value: null,
-          given: false,
-          selected: false,
-          hints: [],
-          edges: [],
-          marked: 0,
-        })),
-    ),
-);
-const selection = reactive([]);
-const currentMode = ref("solution");
 
-useSampleBoard(board);
-useSampleHints(board);
-useKeyHandler(board, selection, currentMode);
-
-function toggleSelection(row, col) {
-  if (board[row][col].given) return; // Verhindere die Auswahl von vorgegebenen Zellen
-  const index = selection.findIndex((cell) => cell.row === row && cell.col === col);
-  if (index === -1) {
-    selection.push({ row, col });
-    board[row][col].selected = true;
-  } else {
-    selection.splice(index, 1);
-    board[row][col].selected = false;
-  }
-}
-function startMultiSelect(row, col) {
-  if (board[row][col].given) return; // Verhindere die Wahl von vorgegebenen Zellen
-  // Die bestehende Auswahl löschen
-  for (const cell of selection) {
-    board[cell.row][cell.col].selected = false;
-  }
-  selection.splice(0, selection.length);
-  toggleSelection(row, col); // Erste Zelle auswählen
-}
+useKeyHandler();
+useSampleBoard();
+useSampleHints();
 </script>
 
 <template>
   <div class="grid is-col-min-8 is-gap-2">
     <div class="is-col-min-1">
-      <StatusButtons :cells="board" :status="currentMode" @setMode="currentMode = $event" />
+      <StatusButtons />
     </div>
     <div class="cell is-col-start-2 is-col-span-3">
       <div class="sudoku-board">
@@ -62,7 +24,7 @@ function startMultiSelect(row, col) {
             v-for="(cell, colIndex) in row"
             :key="colIndex"
             class="sudoku-cell"
-            :class="{ selected: cell.selected }"
+            :class="{ selected: cell.selected, matching: cell.matching }"
             :row="rowIndex"
             :col="colIndex"
             @click.ctrl="toggleSelection(rowIndex, colIndex)"
@@ -81,8 +43,14 @@ function startMultiSelect(row, col) {
       </div>
     </div>
     <div class="cell">
-      <div class="box">
-        <span class="subtitle">Modus: {{ currentMode }}</span>
+      <div class="box is-size-6">
+        <h2>Auswahl [{{ selection.length }}]</h2>
+        <ul>
+          <li v-for="(sel, index) in selection" :key="index">
+            ({{ sel.row }}|{{ sel.col }}): {{ board[sel.row][sel.col].hints.join("") }} -
+            {{ board[sel.row][sel.col].edges.join("") }}
+          </li>
+        </ul>
       </div>
     </div>
   </div>
@@ -98,6 +66,10 @@ function startMultiSelect(row, col) {
 .sudoku-cell.selected,
 .sudoku-cell.selected .solution {
   background-color: #f6ebc3;
+}
+.sudoku-cell.matching .solution {
+  color: #4ea526;
+  border: 8px solid #4ea526;
 }
 .edge-hints,
 .center-hints {

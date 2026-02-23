@@ -1,37 +1,29 @@
 <script setup>
-defineProps({
-  cells: {
-    type: Array,
-    required: true,
-  },
-  status: {
-    type: String,
-    required: true,
-  },
-});
+import { useBoardState } from "../composables/useBoardState";
+const { currentMode, setMode } = useBoardState();
 </script>
 
 <template>
   <div class="status-buttons cell">
     <div class="box">
       <button
-        @click="$emit('setMode', 'solution')"
+        @click="setMode('solution')"
         class="button is-fullwidth mb-3"
-        :class="{ 'is-primary': status === 'solution' }"
+        :class="{ 'is-primary': currentMode === 'solution' }"
       >
-        Lösen
+        Lösung
       </button>
       <button
-        @click="$emit('setMode', 'edge')"
+        @click="setMode('edge')"
         class="button is-fullwidth mb-3"
-        :class="{ 'is-primary': status === 'edge' }"
+        :class="{ 'is-primary': currentMode === 'edge' }"
       >
-        Ecknotiz
+        Eck-Notizen
       </button>
       <button
-        @click="$emit('setMode', 'hints')"
+        @click="setMode('hints')"
         class="button is-fullwidth"
-        :class="{ 'is-primary': status === 'hints' }"
+        :class="{ 'is-primary': currentMode === 'hints' }"
       >
         Kandidaten
       </button>
