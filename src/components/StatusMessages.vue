@@ -10,9 +10,9 @@ const { board, selection } = useBoardState();
     </div>
     <div class="message-body">
       <p class="mb-3">Anzahl Zellen: {{ selection.length }}</p>
-      <table class="table is-narrow is-striped">
+      <table class="table is-narrow">
         <thead>
-          <tr class="is-info">
+          <tr>
             <th>Zelle</th>
             <th>Lö</th>
             <th>Kd</th>
@@ -20,7 +20,7 @@ const { board, selection } = useBoardState();
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(sel, index) in selection" :key="index" class="is-info">
+          <tr v-for="(sel, index) in selection" :key="index">
             <td>({{ sel.row }}|{{ sel.col }})</td>
             <td>{{ board[sel.row][sel.col].value }}</td>
             <td>{{ board[sel.row][sel.col].hints.join("") }}</td>

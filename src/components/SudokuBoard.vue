@@ -2,7 +2,7 @@
 import { useKeyHandler } from "../composables/useKeyHandler";
 import { useMouseHandler } from "../composables/useMouseHandler";
 import { useBoardState } from "../composables/useBoardState";
-import { useSampleBoard, useSampleHints } from "../composables/useSampleBoard";
+import { useExtremeBoard, useSampleBoard, useSampleHints } from "../composables/useSampleBoard";
 import StatusButtons from "./StatusButtons.vue";
 import StatusMessages from "./StatusMessages.vue";
 
@@ -10,8 +10,6 @@ const { board } = useBoardState();
 const { toggleSelection, startMultiSelect } = useMouseHandler();
 const cellSize = 60; // Größe der Zellen in Pixel
 
-useSampleBoard();
-useSampleHints();
 useKeyHandler();
 </script>
 
@@ -27,13 +25,13 @@ useKeyHandler();
             v-for="(cell, colIndex) in row"
             :key="colIndex"
             class="sudoku-cell"
-            :class="{ selected: cell.selected, matching: cell.matching }"
+            :class="{ selected: cell.selected, matching: cell.matching, error: cell.error }"
             :row="rowIndex"
             :col="colIndex"
             @click.ctrl="toggleSelection(rowIndex, colIndex)"
             @click.exact="startMultiSelect(rowIndex, colIndex)"
           >
-            <div class="edge-hints">
+            <div class="edge-hints" :style="{ backgroundColor: cell.mark || 'transparent' }">
               <div class="top-left">{{ cell.edges[0] }}</div>
               <div class="top-right">{{ cell.edges[1] }}</div>
               <div class="bottom-left">{{ cell.edges[2] }}</div>
@@ -43,6 +41,11 @@ useKeyHandler();
             <div class="solution" :class="{ given: cell.given }">{{ cell.value }}</div>
           </div>
         </template>
+      </div>
+      <div class="has-text-centered mt-3">
+        <button class="button mr-2" @click="useSampleBoard">Beispiel 1</button>
+        <button class="button mr-2" @click="useSampleHints">Hinweise zu 1</button>
+        <button class="button" @click="useExtremeBoard">Extremes Beispiel</button>
       </div>
     </div>
     <div class="status-messages cell">
@@ -58,13 +61,20 @@ useKeyHandler();
   width: v-bind(cellSize + "px");
   height: v-bind(cellSize + "px");
 }
-.sudoku-cell.selected,
-.sudoku-cell.selected .solution {
-  background-color: #f6ebc3;
+.sudoku-cell.selected {
+  border: 3px solid #5af;
+}
+.sudoku-cell:nth-child(n + 19):nth-child(-n + 27).selected,
+.sudoku-cell:nth-child(n + 46):nth-child(-n + 54).selected {
+  border-bottom: 3px solid #5af;
 }
 .sudoku-cell.matching .solution {
   color: #4ea526;
   border: 8px solid #4ea526;
+}
+.sudoku-cell.error .solution {
+  color: orangered;
+  border: 3px solid orangered;
 }
 .edge-hints,
 .center-hints {

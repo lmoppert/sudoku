@@ -14,11 +14,10 @@ import {
   IconSquareRoundedNumber7,
   IconSquareRoundedNumber8,
   IconSquareRoundedNumber9,
-  IconBox,
 } from "@tabler/icons-vue";
 
-const { handleCellInput } = useValueHandler();
-const { currentMode, setMode } = useBoardState();
+const { handleCellInput, handleColorInput } = useValueHandler();
+const { currentMode, setMode, colors } = useBoardState();
 </script>
 
 <template>
@@ -86,33 +85,14 @@ const { currentMode, setMode } = useBoardState();
       <p>Markierungen</p>
     </div>
     <div class="message-body">
-      <div class="box has-text-centered">
-        <span @click="handleCellInput(null)" class="button">
-          <i class="icon" style="background-color: #aec6cf"></i>
-        </span>
-        <span @click="handleCellInput(null)" class="button">
-          <i class="icon" style="background-color: #ffb7b2"></i>
-        </span>
-        <span @click="handleCellInput(null)" class="button">
-          <i class="icon" style="background-color: #b2e2f2"></i>
-        </span>
-        <span @click="handleCellInput(null)" class="button">
-          <i class="icon" style="background-color: #fff9c4"></i>
-        </span>
-        <span @click="handleCellInput(null)" class="button">
-          <i class="icon" style="background-color: #e1bee7"></i>
-        </span>
-        <span @click="handleCellInput(null)" class="button">
-          <i class="icon" style="background-color: #ffcc99"></i>
-        </span>
-        <span @click="handleCellInput(null)" class="button">
-          <i class="icon" style="background-color: #b2dfdb"></i>
-        </span>
-        <span @click="handleCellInput(null)" class="button">
-          <i class="icon" style="background-color: #f8bbd0"></i>
-        </span>
-        <span @click="handleCellInput(null)" class="button">
-          <i class="icon" style="background-color: #dcedc8"></i>
+      <div class="has-text-centered">
+        <span
+          v-for="(color, index) in colors"
+          :key="index"
+          @click="handleColorInput(color)"
+          class="button"
+        >
+          <i class="icon" :title="color" :style="{ backgroundColor: color }"></i>
         </span>
       </div>
     </div>

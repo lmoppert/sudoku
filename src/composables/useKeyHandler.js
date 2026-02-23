@@ -3,6 +3,7 @@ import { useBoardState } from "../composables/useBoardState";
 import { useValueHandler } from "../composables/useValuehandler";
 
 const { board, currentMode, selection, setValue, setEdge, setHints, setMode } = useBoardState();
+const { handleCellInput } = useValueHandler();
 
 function handleKeyPress(e) {
   if (/^[vcx]$/.test(e.key)) {
@@ -10,7 +11,7 @@ function handleKeyPress(e) {
   }
   if (selection.length === 0) return; // Keine Zellen ausgewählt
   if (/^[1-9]$/.test(e.key)) {
-    useValueHandler(e.key);
+    handleCellInput(e.key);
   } else if (e.key === "Delete" || e.key === "Backspace") {
     for (const cell of selection) {
       if (board[cell.row][cell.col].value === null) {

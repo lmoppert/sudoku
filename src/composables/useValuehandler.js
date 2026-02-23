@@ -1,8 +1,8 @@
 import { useBoardState } from "./useBoardState";
 
-const { currentMode, setValue, setEdge, setHints } = useBoardState();
+const { currentMode, setValue, setEdge, setHints, setMark } = useBoardState();
 
-export function useValueHandler() {
+export function useValueHandler(value) {
   function handleCellInput(value) {
     if (currentMode.value === "solution") {
       setValue(value); // Wert in ausgewählten Zellen setzen
@@ -12,5 +12,8 @@ export function useValueHandler() {
       setHints(value); // Kandidaten in ausgewählten Zellen setzen
     }
   }
-  return { handleCellInput };
+  function handleColorInput(color) {
+    setMark(color); // Markierung in ausgewählten Zellen setzen
+  }
+  return { handleCellInput, handleColorInput };
 }
